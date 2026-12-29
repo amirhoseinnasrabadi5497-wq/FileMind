@@ -27,7 +27,7 @@ All project files, virtual environment, pip cache, temp directories, build artif
 
 | Tool | Version / Path |
 | --- | --- |
-| System Python | Python `3.14.3` (64-bit) at `C:\Users\PSG\AppData\Local\Programs\Python\Python314\python.exe` |
+| System Python | Python `3.14.3` (64-bit) at `%LOCALAPPDATA%\Programs\Python\Python314\python.exe` |
 | `py` launcher | `3.14.3150.1013` (`C:\Windows\py.exe`), only Python 3.14 registered |
 | `pip` | `25.3` |
 | `uv` | `0.13.6` (`D:\anitgraviti\file_anti\downloads_and_tools\uv-bin`) |
@@ -39,7 +39,7 @@ All project files, virtual environment, pip cache, temp directories, build artif
 - Git `2.56.0.windows.1` (`D:\git\Git\cmd\git.exe`)
 - Node.js (`C:\Program Files\nodejs\node.exe`)
 - .NET CLI (`C:\Program Files\dotnet\dotnet.exe`)
-- VS Code (`C:\Users\PSG\AppData\Local\Programs\Microsoft VS Code\bin\code.cmd`)
+- VS Code (`%LOCALAPPDATA%\Programs\Microsoft VS Code\bin\code.cmd`)
 - FFmpeg (`Gyan.FFmpeg` on PATH)
 
 ## Workspace Audit
