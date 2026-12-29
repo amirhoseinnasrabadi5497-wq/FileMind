@@ -1,50 +1,82 @@
+<div dir="rtl">
+
 # FileMind
 
-FileMind is a local Windows desktop application for inspecting, organizing, searching, and deduplicating files without cloud services, accounts, or paid dependencies.
+**FileMind** یک برنامه‌ی دسکتاپ ویندوزی برای بررسی، جست‌وجو، مرتب‌سازی و پیدا کردن فایل‌های تکراری است که همه‌ی پردازش‌ها را به‌صورت کاملاً محلی و آفلاین روی سیستم خودتان انجام می‌دهد؛ بدون اینترنت، حساب کاربری، اشتراک یا سرویس ابری.
 
-## Requirements
+## دانلود و اجرای سریع (ویندوز ۱۰ و ۱۱، ۶۴ بیتی)
 
-- Windows 10 or Windows 11 (64-bit)
-- Python 3.12+ (developed and verified with Python 3.14.3 and PySide6 6.12.1)
+1. فایل **`FileMind-Windows-Release.zip`** را از بخش [Releases](https://github.com/amirhoseinnasrabadi5497-wq/FileMind/releases/tag/v1.0.0) دانلود کنید.
+2. فایل را در پوشه‌ی دلخواهتان Extract کنید.
+3. از داخل پوشه‌ی `FileMind` روی **`FileMind.exe`** دوبار کلیک کنید (نیازی به نصب Python نیست).
 
-## Quick Start (PowerShell)
+> **توجه:** چون فایل اجرایی امضای دیجیتال پولی ندارد، ممکن است ویندوز در اولین اجرا پیام SmartScreen نشان دهد (`More info` ← `Run anyway`). این بسته نسخه‌ی Portable است و نیازی به ویزارد نصب ندارد.
+
+## امکانات اصلی
+
+- **Dashboard (داشبورد):** نمایش تعداد فایل‌ها، پوشه‌ها، حجم کل پوشه‌ی انتخاب‌شده، ظرفیت و میزان مصرف درایوها (`psutil`)، نمودار تعاملی نوع فایل‌ها، پرحجم‌ترین پسوندها و آخرین فعالیت‌ها.
+- **Explorer (مرورگر فایل):** جابه‌جایی محدود به پوشه‌ی انتخاب‌شده، مرتب‌سازی واقعی بر اساس حجم و تاریخ، جست‌وجو و فیلتر دسته‌بندی، باز کردن فایل، نمایش در Explorer و منوی کلیک راست.
+- **Smart Organizer (مرتب‌سازی هوشمند):** تفکیک فایل‌ها به ۸ دسته‌ی `Images`، `Documents`، `Videos`، `Audio`، `Archives`، `Code`، `Installers` و `Others` همراه با پیش‌نمایش، تشخیص تداخل نام (جلوگیری از رونویسی)، تایید صریح کاربر، گزارش خطا و قابلیت **Undo Last Batch**.
+- **Duplicate Finder (فایل‌های تکراری):** تشخیص دقیق فایل‌های یکسان در ۳ مرحله (گروه‌بندی بر اساس حجم دقیق، بررسی سریع ابتدا و انتهای فایل‌های بالای ۲۵۶ کیلوبایت، و محاسبه‌ی کامل `SHA-256` به‌صورت جریانی)، نمایش فضای قابل بازیابی، انتخاب سریع نسخه‌های اضافی و انتقال ایمن به سطل زباله‌ی ویندوز.
+- **Large Files Analyzer (فایل‌های حجیم):** رتبه‌بندی بزرگ‌ترین فایل‌ها با نوار گرافیکی، فیلتر حداقل حجم و تعداد نمایش، و خروجی CSV.
+- **Intelligent Search (جست‌وجوی پیشرفته):** اجرا در پس‌زمینه با فیلتر نام (غیرحساس به حروف بزرگ و کوچک)، الگوی Wildcard (`*` و `?`)، پسوند، دسته‌بندی، حداقل/حداکثر حجم و تاریخ تغییر.
+- **File Insights (جزئیات فایل):** نمایش متادیتا، تاریخ ایجاد/تغییر/دسترسی، ویژگی‌های ویندوز، پیش‌نمایش امن فایل‌های متنی (تا ۱۶ کیلوبایت) و تصاویر (تا ۲۰ مگابایت)، پشتیبانی از Drag & Drop و محاسبه یا بررسی `SHA-256` به درخواست کاربر.
+- **Activity History (تاریخچه فعالیت‌ها):** ثبت دائمی اسکن‌ها، مرتب‌سازی‌ها، Undoها، انتقال به Recycle Bin و خطاها در SQLite همراه با فیلتر، نمایش جزئیات JSON و خروجی CSV.
+- **Settings (تنظیمات):** ۳ تم تاریک قابل تعویض زنده (`Midnight Glass`، `Obsidian Slate` و `Deep Carbon`)، کاهش انیمیشن، تنظیمات پیش‌فرض اسکن، نمایش مسیر دیتابیس و لاگ، و ذخیره‌سازی پایدار در SQLite.
+
+## اصول ایمنی و حریم خصوصی
+
+- تمام پردازش‌ها به‌صورت کاملاً محلی انجام می‌شود و هیچ درخواستی به اینترنت ارسال نمی‌شود.
+- برنامه هیچ درایوی (از جمله `C:\`) را به‌صورت خودکار اسکن نمی‌کند.
+- هیچ فایلی به‌صورت خودکار یا دائمی حذف نمی‌شود؛ حذف فایل‌های تکراری فقط از طریق سطل زباله‌ی ویندوز (`SHFileOperationW`) و با تایید صریح انجام می‌شود.
+- هیچ فایلی بدون پیش‌نمایش و تایید جابه‌جا یا رونویسی نمی‌شود (نام‌های هم‌تداخل به‌شکل `file (1).ext` تغییر می‌کنند).
+- Symlinkها و NTFS Junctionها به‌صورت پیش‌فرض دنبال نمی‌شوند و پوشه‌های حساس سیستمی ویندوز برای مرتب‌سازی دسته‌جمعی مسدود هستند.
+
+## میانبرهای صفحه‌کلید
+
+| کلید | عملکرد |
+| --- | --- |
+| `Ctrl+O` | انتخاب پوشه |
+| `Ctrl+K` | رفتن به جست‌وجوی سریع |
+| `Ctrl+R` یا `F5` | اسکن مجدد پوشه‌ی فعال |
+| `Ctrl+1` تا `Ctrl+9` | جابه‌جایی بین صفحه‌ها |
+| `Escape` | لغو عملیات در حال اجرا |
+
+## اجرا و ساخت از سورس‌کد
+
+**پیش‌نیازها:** Windows 10/11 (۶۴ بیتی) و Python 3.12+ (تست‌شده با Python 3.14.3 و PySide6 6.12.1)
+
+</div>
 
 ```powershell
-Set-Location D:\anitgraviti\file_anti\projects\FileMind
+git clone https://github.com/amirhoseinnasrabadi5497-wq/FileMind.git
+Set-Location FileMind
 .\scripts\setup.ps1
 .\scripts\run.ps1
 ```
 
-## Tests and Build
+<div dir="rtl">
+
+اجرای تست‌ها و ساخت فایل اجرایی ویندوز:
+
+</div>
 
 ```powershell
 .\scripts\test.ps1
 .\scripts\build.ps1
 ```
 
-## Features
+<div dir="rtl">
 
-- **Dashboard**: live scan metrics, drive capacity via `psutil`, interactive file-type distribution chart, recent roots, and SQLite-backed activity feed.
-- **File Explorer**: root-scoped folder navigation, breadcrumb bar, numeric/date sorting, filtering, search, open file, reveal in Explorer, and context menus.
-- **Smart Organizer**: rule-based categorization into 8 categories (`Images`, `Documents`, `Videos`, `Audio`, `Archives`, `Code`, `Installers`, `Others`) with preview, intra-batch and disk collision renaming, explicit confirmation, error reporting, and batch undo.
-- **Duplicate Finder**: exact-size grouping, partial-hash pre-filtering, and full streaming SHA-256 verification with reclaimable storage totals, smart selection helpers, and reversible Recycle Bin removal.
-- **Large Files Analyzer**: top-N largest files, size threshold filters, proportional size bars, reveal in Explorer, and CSV export.
-- **Intelligent Search**: background-threaded filename, wildcard, extension, category, min/max size, and modified-date filtering.
-- **File Insights**: metadata, timestamps, Windows file attributes, safe local preview, and on-demand streaming SHA-256 calculation/verification.
-- **Activity History**: persistent SQLite log of scans, moves, undos, duplicate checks, exports, and errors with filtering and CSV export.
-- **Settings**: persistent dark themes, scan preferences, confirmation policies, database/log paths, and app diagnostics.
+## مستندات فنی
 
-## Offline and Safety Guarantee
+- [ممیزی محیط توسعه (ENVIRONMENT_AUDIT.md)](ENVIRONMENT_AUDIT.md)
+- [معماری پروژه (docs/ARCHITECTURE.md)](docs/ARCHITECTURE.md)
+- [امنیت و حفاظت از داده (docs/SECURITY.md)](docs/SECURITY.md)
+- [راهنمای کاربری (docs/USER_GUIDE.md)](docs/USER_GUIDE.md)
+- [گزارش تست‌ها (TEST_REPORT.md)](TEST_REPORT.md)
+- [گزارش بنچمارک عملکرد (PERFORMANCE_REPORT.md)](PERFORMANCE_REPORT.md)
+- [گزارش ساخت نسخه (BUILD_REPORT.md)](BUILD_REPORT.md)
+- [تاریخچه تغییرات (CHANGELOG.md)](CHANGELOG.md)
 
-All scanning, hashing, previews, history, and preferences run locally. FileMind never follows directory symlinks or NTFS junctions by default, never overwrites existing files, never auto-scans `C:\`, and never performs automatic permanent deletions.
-
-## Documentation
-
-- [ENVIRONMENT_AUDIT.md](ENVIRONMENT_AUDIT.md)
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- [docs/SECURITY.md](docs/SECURITY.md)
-- [docs/USER_GUIDE.md](docs/USER_GUIDE.md)
-- [TEST_REPORT.md](TEST_REPORT.md)
-- [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md)
-- [BUILD_REPORT.md](BUILD_REPORT.md)
-- [CHANGELOG.md](CHANGELOG.md)
+</div>
