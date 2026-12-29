@@ -1,0 +1,14 @@
+[project]
+name = "filemind"
+version = "1.0.0"
+description = "Intelligent local Windows file management desktop application"
+requires-python = ">=3.12"
+dependencies = [
+    "PySide6-Essentials==6.12.1",
+    "psutil==7.2.2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"
